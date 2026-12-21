@@ -29,7 +29,7 @@ fn blocked_reason(settings: &crate::app_settings::AppSettings) -> Option<String>
         } else {
             tr_fill(
                 "Only works in English. Your language is {}",
-                crate::transcription::models::language_name(language),
+                crate::transcription::models::language_label(language),
             )
         },
     )

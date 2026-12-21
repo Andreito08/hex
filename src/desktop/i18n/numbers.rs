@@ -2,8 +2,8 @@
 //! separator and its thousands separator.
 
 use super::{
-    FRENCH_COLUMN, HUNGARIAN_COLUMN, PORTUGUESE_COLUMN, RUSSIAN_COLUMN, TURKISH_COLUMN,
-    column_for_code, current,
+    FRENCH_COLUMN, HUNGARIAN_COLUMN, ITALIAN_COLUMN, PORTUGUESE_COLUMN, RUSSIAN_COLUMN,
+    TURKISH_COLUMN, column_for_code, current,
 };
 
 /// Whether the active language writes a decimal fraction with a comma:
@@ -20,6 +20,7 @@ pub(crate) fn decimal_comma() -> bool {
         || column == PORTUGUESE_COLUMN
         || column == RUSSIAN_COLUMN
         || column == TURKISH_COLUMN
+        || column == ITALIAN_COLUMN
 }
 
 /// A count with its thousands grouped for the active language: `1,284` in
@@ -45,6 +46,7 @@ fn thousands_separator() -> &'static str {
         || column == column_for_code("es")
         || column == PORTUGUESE_COLUMN
         || column == TURKISH_COLUMN
+        || column == ITALIAN_COLUMN
     {
         "."
     } else if column == column_for_code("pl")

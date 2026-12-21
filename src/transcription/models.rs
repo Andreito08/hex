@@ -19,7 +19,7 @@ pub use super::definitions::{
     AUTO_LANGUAGE, AutoLanguages, GgufArtifact, MODELS, ModelDefinition, ModelRef, ModelRuntime,
     VocabularyUse,
 };
-pub use super::languages::{LANGUAGES, language_name, menu_order};
+pub use super::languages::{LANGUAGES, language_label, language_name, menu_order};
 pub(crate) use super::model_benchmarks::most_accurate_is_comparable;
 pub use super::model_benchmarks::{BenchmarkRecord, benchmark};
 

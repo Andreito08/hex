@@ -6,7 +6,7 @@ use rune_kit::{Select, SelectAppearance};
 
 use super::*;
 use crate::meeting::retranscribe::{Progress, Request};
-use crate::transcription::models::{definition, language_name, menu_order};
+use crate::transcription::models::{definition, language_label, menu_order};
 
 /// The language chosen for meeting `id`'s next run.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -164,13 +164,13 @@ fn progress(p: Paint, meeting: &Meeting, done_ms: u64, total_ms: u64) -> El {
 /// meeting, which gets its first transcript and keeps its live chapters.
 fn language_row(ui: &Ui, p: Paint, pending: &Pending, status: Status, layer: &mut Vec<El>) -> El {
     let choices = choices(ui).unwrap_or_default();
-    let labels: Vec<&'static str> = choices.iter().copied().map(language_name).collect();
+    let labels: Vec<&'static str> = choices.iter().copied().map(language_label).collect();
     let model = definition(ui.settings.transcription.model).name.clone();
     let current = tr_named(
         "{model} · Language: {language}",
         &[
             ("model", model.as_ref()),
-            ("language", language_name(&pending.language)),
+            ("language", language_label(&pending.language)),
         ],
     );
     let open = ui.open == Some(Menu::MeetingAgainLanguage);
@@ -189,7 +189,7 @@ fn language_row(ui: &Ui, p: Paint, pending: &Pending, status: Status, layer: &mu
                 && let Some(code) = choices
                     .iter()
                     .copied()
-                    .find(|code| language_name(code) == choice)
+                    .find(|code| language_label(code) == choice)
             {
                 pending.language = code.into();
             }

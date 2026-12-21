@@ -12,7 +12,7 @@ use crate::rune_ui::Ui;
 use crate::rune_ui::controls::{ButtonKind, Paint, PushSize, button};
 use crate::rune_ui::lists::group_label;
 use crate::transcription::models::{
-    self as transcription_models, AUTO_LANGUAGE, TranscriptionModelId, language_name,
+    self as transcription_models, AUTO_LANGUAGE, TranscriptionModelId, language_label,
 };
 
 const PROGRESS_WIDTH: f32 = 196.0;
@@ -36,7 +36,7 @@ pub(super) fn body(ui: &Ui, p: Paint, entries: &[Entry], language: &str) -> El {
         let heading = match *key {
             IMPORTED => tr("Your model files").to_owned(),
             _ if language == AUTO_LANGUAGE => tr("Detect the language").to_owned(),
-            _ => language_name(language).to_owned(),
+            _ => language_label(language).to_owned(),
         };
         body = body.child(group(ui, p, key, &heading, first, models));
         first = false;
@@ -136,7 +136,7 @@ fn fold(p: Paint, count: usize, language: &str, open: bool, first: bool) -> El {
             "{count} more that don't speak {language}",
             &[
                 ("count", &count.to_string()),
-                ("language", language_name(language)),
+                ("language", language_label(language)),
             ],
         )
     };
@@ -234,7 +234,7 @@ fn model_row(ui: &Ui, p: Paint, entry: &Entry) -> El {
             "language-switch",
             tr_named(
                 "Choosing it switches the language to {language}",
-                &[("language", language_name(def.default_language()))],
+                &[("language", language_label(def.default_language()))],
             ),
             p.warning(),
         ));

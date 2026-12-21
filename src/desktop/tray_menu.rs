@@ -6,7 +6,7 @@
 
 use crate::app_settings::AppSettings;
 use crate::transcription::models::{
-    ModelDefinition, TranscriptionModelId, all_models, language_name,
+    ModelDefinition, TranscriptionModelId, all_models, language_label,
 };
 
 /// One downloaded model in a menu's model picker.
@@ -33,7 +33,7 @@ pub(crate) fn model_menu_entries(
             let selection = settings.transcription_for_model(model.id);
             installed(&model, &selection.language).then(|| ModelMenuEntry {
                 model: model.id,
-                title: format!("{} · {}", model.name, language_name(&selection.language)),
+                title: format!("{} · {}", model.name, language_label(&selection.language)),
                 selected: model.id == settings.transcription.model,
                 enabled: !preparing && model.id != settings.transcription.model,
             })

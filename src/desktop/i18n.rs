@@ -38,6 +38,7 @@ mod history_actions;
 mod horizon_typing;
 mod hud_height;
 mod hungarian;
+mod italian;
 mod labs;
 mod last_session;
 mod local_ocr;
@@ -126,6 +127,7 @@ pub(crate) const LANGUAGE_CHOICES: &[LanguageChoice] = &[
     (Some("ru"), "Русский"),
     (Some("hu"), "Magyar"),
     (Some("tr"), "Türkçe"),
+    (Some("it"), "Italiano"),
 ];
 
 /// [`LANGUAGE_CHOICES`] in the order the select offers them: System first,
@@ -181,6 +183,8 @@ const RUSSIAN_COLUMN: u8 = 9;
 const HUNGARIAN_COLUMN: u8 = 10;
 /// Turkish, kept in its own table ([`turkish::TRANSLATIONS`]).
 const TURKISH_COLUMN: u8 = 11;
+/// Italian, kept in its own table ([`italian::table`]).
+const ITALIAN_COLUMN: u8 = 12;
 
 /// The column for a persisted code; `pt` (any Portuguese system language)
 /// is Brazilian Portuguese, `fr` any French one, `ru` any Russian one, `hu`
@@ -199,6 +203,7 @@ fn column_for_code(code: &str) -> u8 {
         "ru" => RUSSIAN_COLUMN,
         "hu" => HUNGARIAN_COLUMN,
         "tr" => TURKISH_COLUMN,
+        "it" => ITALIAN_COLUMN,
         _ => ENGLISH,
     }
 }
@@ -264,6 +269,15 @@ fn primary_subtag(tag: &str) -> Option<String> {
     (!subtag.is_empty()).then_some(subtag)
 }
 
+/// A dictation language's name on screen; only Italian translates these so far.
+pub(crate) fn language_name_label(english: &'static str) -> &'static str {
+    if current() == ITALIAN_COLUMN {
+        italian::language_name(english).unwrap_or(english)
+    } else {
+        english
+    }
+}
+
 /// Translate one UI string. Returns the input unchanged for English or for
 /// strings missing from the table, so dynamic values pass through safely.
 pub(crate) fn tr(english: &str) -> &str {
@@ -283,6 +297,7 @@ pub(crate) fn tr(english: &str) -> &str {
         RUSSIAN_COLUMN => russian::table(),
         HUNGARIAN_COLUMN => hungarian::table(),
         TURKISH_COLUMN => turkish::table(),
+        ITALIAN_COLUMN => italian::table(),
         _ => &tables()[column as usize],
     };
     table.get(english).copied().unwrap_or(english)
@@ -633,23 +648,25 @@ mod tests {
     fn extra_language_tables() -> [(
         &'static str,
         &'static std::collections::HashMap<&'static str, &'static str>,
-    ); 5] {
+    ); 6] {
         [
             ("French", super::french::table()),
             ("Portuguese", super::portuguese::table()),
             ("Russian", super::russian::table()),
             ("Hungarian", super::hungarian::table()),
             ("Turkish", super::turkish::table()),
+            ("Italian", super::italian::table()),
         ]
     }
 
-    fn extra_language_entries() -> [(&'static str, Vec<(&'static str, &'static str)>); 5] {
+    fn extra_language_entries() -> [(&'static str, Vec<(&'static str, &'static str)>); 6] {
         [
             ("French", super::french::entries().collect()),
             ("Portuguese", super::portuguese::entries().collect()),
             ("Russian", super::russian::entries().collect()),
             ("Hungarian", super::hungarian::entries().collect()),
             ("Turkish", super::turkish::entries().collect()),
+            ("Italian", super::italian::entries().collect()),
         ]
     }
 

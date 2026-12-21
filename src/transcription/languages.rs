@@ -129,6 +129,17 @@ pub fn language_name(code: &str) -> &str {
         .unwrap_or(code)
 }
 
+/// The language's name in the interface language, for on-screen labels; the CLI and local API keep [`language_name`].
+pub fn language_label(code: &str) -> &str {
+    LANGUAGES
+        .iter()
+        .chain(OTHER_LANGUAGES)
+        .find_map(|(candidate, name)| {
+            (*candidate == code).then(|| crate::desktop::i18n::language_name_label(name))
+        })
+        .unwrap_or(code)
+}
+
 /// `codes` in the order a menu offers them: Auto first when the model
 /// detects the language, then every language by the name it shows.
 pub fn menu_order(codes: &[&'static str]) -> Vec<&'static str> {

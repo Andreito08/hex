@@ -13,7 +13,7 @@ use super::super::{Menu, Ui};
 use crate::desktop::i18n::{tr, tr_fill};
 use crate::labs::Feature;
 use crate::transcription::models::{
-    self as transcription_models, AUTO_LANGUAGE, AutoLanguages, language_name, menu_order,
+    self as transcription_models, AUTO_LANGUAGE, AutoLanguages, language_label, menu_order,
 };
 
 const KEY: &str = "auto-languages";
@@ -40,7 +40,7 @@ fn label(chosen: &[&str]) -> String {
         [] => tr("Any language").to_owned(),
         [_] | [_, _] => chosen
             .iter()
-            .map(|code| language_name(code))
+            .map(|code| language_label(code))
             .collect::<Vec<_>>()
             .join(", "),
         _ => tr_fill("{} languages", &chosen.len().to_string()),
@@ -61,7 +61,7 @@ pub(super) fn rows(ui: &Ui, p: Paint, layer: &mut Vec<El>) -> Vec<CardRow> {
     let choices = offered
         .iter()
         .map(|&code| Choice {
-            label: language_name(code).to_owned(),
+            label: language_label(code).to_owned(),
             detail: None,
             selected: chosen.contains(&code),
             choose: Box::new(move |ui: &mut Ui| {

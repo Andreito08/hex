@@ -13,7 +13,7 @@ use super::controls::Paint;
 use crate::desktop::i18n::{tr, tr_named};
 use crate::transcription::model_details::{ModelDetails, details};
 use crate::transcription::models::{
-    AUTO_LANGUAGE, ModelDefinition, TranscriptionModelId, language_name,
+    AUTO_LANGUAGE, ModelDefinition, TranscriptionModelId, language_label,
 };
 
 /// Which card's details are open, and whether its benchmark table is.
@@ -84,7 +84,7 @@ pub(super) fn section(ui: &Ui, p: Paint, model: &ModelDefinition) -> Option<El> 
     let languages = model
         .languages
         .iter()
-        .map(|code| language_name(code))
+        .map(|code| language_label(code))
         .collect::<Vec<_>>()
         .join(", ");
     let memory = match details.peak_memory {
@@ -177,7 +177,7 @@ fn published(ui: &Ui, p: Paint, details: &ModelDetails) -> El {
                     .key(format!("published-{code}"))
                     .gap(12.0)
                     .child(
-                        text(language_name(code))
+                        text(language_label(code))
                             .key("language")
                             .font(p.k.ty.small)
                             .color(p.muted())

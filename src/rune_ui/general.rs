@@ -315,7 +315,7 @@ fn language_row(ui: &Ui, p: Paint, layer: &mut Vec<El>) -> El {
     let codes = super::picker::language_choices(ui);
     let labels: Vec<&'static str> = codes
         .iter()
-        .map(|code| transcription_models::language_name(code))
+        .map(|code| transcription_models::language_label(code))
         .collect();
     let selected = codes
         .iter()
